@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import Image from 'next/image'
-import { Calendar, User, Tag, ArrowRight } from 'lucide-react'
+import { Calendar, User, Tag } from 'lucide-react'
 import { formatDate } from '@/lib/utils'
 import {
   Post,
@@ -29,6 +29,8 @@ export default function PostCard({ post }: PostCardProps) {
   itemType="https://schema.org/BlogPosting"
   className="group relative flex h-full flex-col overflow-hidden rounded-2xl bg-card elev-sm ui-transition hover:-translate-y-1 hover:elev-lg"
 >
+  <Link href={`/blog/${post.slug}`} >
+<div>
 
       {/* top gradient accent */}
       <div className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-indigo-500 via-violet-500 to-pink-500" />
@@ -68,8 +70,20 @@ export default function PostCard({ post }: PostCardProps) {
               <Tag className="h-3 w-3" />
               {category.name}
             </Link>
+            
           ))}
+          <div className="flex items-center gap-1.5">
+              <Calendar className="h-4 w-4" />
+              <time 
+                itemProp="datePublished"
+              dateTime={post.publishedAt?.toISOString()}>
+                {post.publishedAt
+                  ? formatDate(post.publishedAt)
+                  : 'Draft'}
+              </time>
+            </div>
         </div>
+        
 
         {/* Title */}
         <h3 className="mb-3 text-xl font-bold leading-snug text-fg">
@@ -106,34 +120,13 @@ export default function PostCard({ post }: PostCardProps) {
               <span itemProp="author">{post.author.name}</span>
               <span className="font-medium">{post.author.name}</span>
             </div>
-
-            <div className="flex items-center gap-1.5">
-              <Calendar className="h-4 w-4" />
-              <time 
-                itemProp="datePublished"
-              dateTime={post.publishedAt?.toISOString()}>
-                {post.publishedAt
-                  ? formatDate(post.publishedAt)
-                  : 'Draft'}
-              </time>
-            </div>
           </div>
 
           {/* CTA */}
-          <Link
-            href={`/blog/${post.slug}`}
-            className="
-              inline-flex items-center gap-1
-              font-medium text-indigo-600
-              ui-transition
-              hover:text-pink-600
-            "
-          >
-            Read
-            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-          </Link>
         </div>
       </div>
+      </div>
+      </Link>
     </article>
   )
 }
