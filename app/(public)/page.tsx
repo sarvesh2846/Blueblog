@@ -19,7 +19,7 @@ export const dynamic = 'force-dynamic'
 export const metadata = generateSEO({
   title: 'BlueBlog – Modern Tech Blogging Platform',
   description:
-  'BlueBlog is a modern tech blogging platform featuring tutorials, guides, and insights for developers and engineers.',
+    'BlueBlog is a modern tech blogging platform featuring tutorials, guides, and insights for developers and engineers.',
   url: '/',
 })
 
@@ -92,8 +92,8 @@ export default function Home() {
           </div>
 
           <h1 className="mb-6 text-5xl font-extrabold tracking-tight sm:text-6xl">
-  Welcome to BlueBlog
-</h1>
+            Welcome to BlueBlog
+          </h1>
 
           <p className="mx-auto mb-10 max-w-2xl text-lg text-white/90">
             Write, publish, and grow your audience with a platform built for
@@ -112,12 +112,12 @@ export default function Home() {
             <Link href="/about" aria-label="Learn more about BlueBlog platform">
 
               <Button
-  size="lg"
-  variant="outline"
-  className="border-white text-white hover:bg-white/10"
->
-  About BlueBlog
-</Button>
+                size="lg"
+                variant="outline"
+                className="border-white text-white hover:bg-white/10"
+              >
+                About BlueBlog
+              </Button>
 
             </Link>
           </div>
@@ -129,8 +129,8 @@ export default function Home() {
         <div className="mb-12 flex items-center justify-between">
           <h2 className="text-3xl font-bold text-gray-900">Featured Posts</h2>
           <Link href="/blog" aria-label="View all published blog posts on BlueBlog">
-  <Button variant="ghost">View all</Button>
-</Link>
+            <Button variant="ghost">View all</Button>
+          </Link>
 
         </div>
 

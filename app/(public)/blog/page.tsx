@@ -30,7 +30,7 @@ export default async function BlogPage({
       {/* ===============================
         HERO (INSTANT)
       =============================== */}
-      <section className="bg-bg py-20">
+      <section className="bg-bg py-10">
         <div className="container">
           <div className="mx-auto max-w-3xl text-center">
             <h1 className="mb-4 text-4xl font-extrabold tracking-tight text-fg">
@@ -49,7 +49,7 @@ export default async function BlogPage({
       {/* ===============================
          CONTENT
       =============================== */}
-      <section className="py-16">
+      <section className="py-10">
         <div className="container">
           <div className="grid gap-10 lg:grid-cols-4">
 
